@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">Cabinet — Thérapeute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #8a9e8e;
+    --sage-light: #c8d8c8;
+    --cream: #f5f0e8;
+    --warm: #e8ddd0;
+    --dark: #2a2420;
+    --text: #4a3f38;
+    --muted: #8a7d76;
+    --accent: #c4956a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* DEMO BANNER */
+  .demo-banner {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--dark);
+    color: #fff;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .demo-banner span { opacity: 0.8; }
+  .demo-banner strong { color: var(--accent); }
+  .demo-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .demo-btn:hover { opacity: 0.9; }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 40px;
+    z-index: 90;
+    background: rgba(245,240,232,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--warm);
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--dark);
+    letter-spacing: 0.5px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--dark); }
+  .nav-cta {
+    background: var(--dark);
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 4px;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    font-size: 13px !important;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 90vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 80px 60px;
+    gap: 60px;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--warm) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -100px; top: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(138,158,142,0.15) 0%, transparent 70%);
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid var(--sage-light);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--sage);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--sage);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-subtitle {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+  .hero-desc {
+    font-size: 16px;
+    color: var(--text);
+    margin-bottom: 40px;
+    max-width: 480px;
+    line-height: 1.8;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--dark);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--dark);
+    padding: 14px 28px;
+    border: 1.5px solid var(--dark);
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--dark); color: white; }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-card {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(42,36,32,0.12);
+    max-width: 360px;
+    width: 100%;
+    position: relative;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--sage-light);
+    opacity: 0.5;
+  }
+  .card-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sage) 0%, var(--sage-light) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: white;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+  .card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+  .card-spec {
+    font-size: 12px;
+    color: var(--sage);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+  }
+  .card-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+    border-top: 1px solid var(--warm);
+    padding-top: 20px;
+  }
+  .card-stat { text-align: center; }
+  .card-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--dark);
+  }
+  .card-stat-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .card-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f0f8f0;
+    color: #4a7a4f;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  /* FLOATING ELEMENTS */
+  .float-tag {
+    position: absolute;
+    background: white;
+    border-radius: 10px;
+    padding: 10px 16px;
+    box-shadow: 0 8px 24px rgba(42,36,32,0.1);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--dark);
+    white-space: nowrap;
+  }
+  .float-tag.tag1 { top: 40px; right: -20px; }
+  .float-tag.tag2 { bottom: 60px; left: -30px; }
+
+  /* SECTION STYLES */
+  section { padding: 80px 80px; }
+
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--sage);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 300;
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* SERVICES */
+  .services {
+    background: white;
+  }
+  .services-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 60px;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .service-card {
+    padding: 32px;
+    border: 1px solid var(--warm);
+    border-radius: 12px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--sage);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(42,36,32,0.08); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--cream);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+  .service-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .service-price {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ABOUT */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    background: var(--cream);
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-main-rect {
+    background: linear-gradient(135deg, var(--sage) 0%, var(--dark) 100%);
+    border-radius: 16px;
+    aspect-ratio: 4/5;
+    max-width: 340px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 32px;
+  }
+  .about-main-rect::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+  .about-quote {
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.5;
+    position: relative;
+    z-index: 1;
+  }
+  .about-accent-rect {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    width: 120px; height: 120px;
+    background: var(--accent);
+    border-radius: 12px;
+    opacity: 0.85;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    text-align: center;
+    padding: 16px;
+    line-height: 1.4;
+  }
+  .about-text p {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.9;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .values-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .values-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .values-list li::before {
+    content: '✓';
+    color: var(--sage);
+    font-weight: 500;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+  }
+  .testimonials .section-title { color: white; }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+    text-align: left;
+  }
+  .testi-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .stars { color: var(--accent); font-size: 14px; margin-bottom: 14px; }
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 20px;
+  }
+  .testi-author { font-size: 12px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* CONTACT */
+  .contact {
+    background: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-info { padding-top: 8px; }
+  .info-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    align-items: flex-start;
+  }
+  .info-icon {
+    width: 40px; height: 40px;
+    background: var(--cream);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .info-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 2px; }
+  .info-value { font-size: 15px; color: var(--dark); font-weight: 500; }
+
+  .contact-form {}
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    background: var(--cream);
+    border: 1px solid var(--warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--sage); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 32px;
+    font-size: 13px;
+  }
+  footer strong { color: rgba(255,255,255,0.9); }
+
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 60px 24px 40px; min-height: auto; }
+    .hero-visual { display: none; }
+    section { padding: 60px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; gap: 40px; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; gap: 40px; }
+    .float-tag { display: none; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .hero > * { animation: fadeInUp 0.6s ease forwards; }
+  .hero > *:nth-child(2) { animation-delay: 0.1s; }
+  .hero-badge { opacity: 0; animation: fadeInUp 0.5s 0.1s ease forwards; }
+  .hero h1 { opacity: 0; animation: fadeInUp 0.5s 0.2s ease forwards; }
+  .hero-subtitle { opacity: 0; animation: fadeInUp 0.5s 0.3s ease forwards; }
+  .hero-desc { opacity: 0; animation: fadeInUp 0.5s 0.4s ease forwards; }
+  .hero-actions { opacity: 0; animation: fadeInUp 0.5s 0.5s ease forwards; }
+</style>
+</head>
+<body>
+
+<!-- DEMO BANNER -->
+<div class="demo-banner">
+  <span>🎨 <strong>Démonstration gratuite</strong> — Ce site a été créé spécialement pour vous</span>
+  <a href="#contact" class="demo-btn">Publier ce site →</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" id="nav-logo">Cabinet</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#temoignages">Témoignages</a></li>
+    <li><a href="#contact" class="nav-cta">Prendre RDV</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge" id="hero-badge">Sophrologue · Avignon</div>
+    <h1 id="hero-title">Cabinet de<br><em>Votre Nom</em></h1>
+    <p class="hero-subtitle" id="hero-subtitle">Sophrologue certifiée à Avignon</p>
+    <p class="hero-desc" id="hero-desc">Retrouvez l'équilibre et le bien-être grâce à des séances personnalisées adaptées à votre rythme et vos besoins.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">📅 Prendre rendez-vous</a>
+      <a href="#services" class="btn-secondary">Découvrir les soins</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="float-tag tag1">⭐ 4.9/5 · 47 avis</div>
+    <div class="hero-card">
+      <div class="card-avatar" id="card-avatar">V</div>
+      <div class="card-name" id="card-name">Votre Nom</div>
+      <div class="card-spec" id="card-spec">Sophrologue · Avignon</div>
+      <div class="card-stats">
+        <div class="card-stat">
+          <div class="card-stat-num">8+</div>
+          <div class="card-stat-label">Années</div>
+        </div>
+        <div class="card-stat">
+          <div class="card-stat-num">200+</div>
+          <div class="card-stat-label">Patients</div>
+        </div>
+        <div class="card-stat">
+          <div class="card-stat-num">98%</div>
+          <div class="card-stat-label">Satisfaits</div>
+        </div>
+      </div>
+      <div class="card-badge">✅ Disponible cette semaine</div>
+    </div>
+    <div class="float-tag tag2">📍 Cabinet à Avignon</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div class="section-label">Mes soins</div>
+    <h2 class="section-title">Des accompagnements<br><em>sur mesure</em></h2>
+  </div>
+  <div class="services-grid" id="services-grid">
+    <!-- Filled by JS -->
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="about-main-rect">
+      <div class="about-quote" id="about-quote">"Chaque personne mérite un accompagnement doux et respectueux de son rythme."</div>
+    </div>
+    <div class="about-accent-rect" id="about-accent">Installé·e à<br><strong id="about-ville">Avignon</strong></div>
+  </div>
+  <div class="about-text">
+    <div class="section-label">À propos</div>
+    <h2 class="section-title">Mon <em>approche</em></h2>
+    <p id="about-p1">Diplômé·e et passionné·e par mon métier, j'accompagne chaque patient avec bienveillance et professionnalisme. Mon approche est centrée sur l'écoute et le respect du rythme de chacun.</p>
+    <p id="about-p2">Que vous traversiez une période difficile, souhaitiez mieux gérer votre stress, ou souhaitiez simplement prendre soin de vous, je suis là pour vous accompagner dans votre démarche.</p>
+    <ul class="values-list">
+      <li>Écoute bienveillante</li>
+      <li>Méthodes éprouvées</li>
+      <li>Suivi personnalisé</li>
+      <li>Confidentialité totale</li>
+      <li>Tarifs accessibles</li>
+      <li>Prise en charge rapide</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="temoignages">
+  <div class="section-label" style="color: var(--sage-light);">Témoignages</div>
+  <h2 class="section-title">Ce que disent<br><em>mes patients</em></h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"Une professionnelle remarquable. Après 3 séances, j'ai retrouvé un sommeil apaisé et une sérénité que je n'avais plus depuis des années."</div>
+      <div class="testi-author">Marie L. — Avignon</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"Je recommande vraiment. Le suivi est personnalisé, on se sent vraiment écouté. Des résultats concrets dès la première séance."</div>
+      <div class="testi-author">Thomas B. — Carpentras</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"Grâce à cet accompagnement, j'ai pu gérer mon stress au travail et retrouver confiance en moi. Merci infiniment pour votre aide précieuse."</div>
+      <div class="testi-author">Sophie M. — Cavaillon</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-info">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Prendre<br><em>rendez-vous</em></h2>
+    <p style="font-size:15px; color:var(--muted); margin-bottom:40px; line-height:1.8">N'hésitez pas à me contacter pour une première séance ou pour toute question. Je vous répondrai dans les meilleurs délais.</p>
+    <div class="info-item">
+      <div class="info-icon">📞</div>
+      <div>
+        <div class="info-label">Téléphone</div>
+        <div class="info-value" id="contact-tel">06 XX XX XX XX</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📍</div>
+      <div>
+        <div class="info-label">Cabinet</div>
+        <div class="info-value" id="contact-ville">Avignon (84)</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">🕐</div>
+      <div>
+        <div class="info-label">Horaires</div>
+        <div class="info-value">Lun–Ven · 9h–19h</div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Prénom *</label>
+        <input type="text" placeholder="Votre prénom">
+      </div>
+      <div class="form-group">
+        <label>Nom *</label>
+        <input type="text" placeholder="Votre nom">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email *</label>
+      <input type="email" placeholder="votre@email.fr">
+    </div>
+    <div class="form-group">
+      <label>Téléphone</label>
+      <input type="tel" placeholder="06 XX XX XX XX">
+    </div>
+    <div class="form-group">
+      <label>Type de séance</label>
+      <select id="service-select">
+        <option>Choisir...</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Décrivez brièvement votre situation ou vos attentes..."></textarea>
+    </div>
+    <button class="btn-primary" style="width:100%;justify-content:center;border:none;cursor:pointer;font-size:15px;" onclick="alert('Merci ! Je vous recontacte rapidement.')">
+      Envoyer ma demande →
+    </button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 · Cabinet <strong id="footer-name">de votre thérapeute</strong> · <span id="footer-ville">Avignon</span> · Tous droits réservés</p>
+  <p style="margin-top:8px;font-size:11px;opacity:0.4">Site créé par votre partenaire web local</p>
+</footer>
+
+<script>
+// ─── SERVICES BY SPECIALTY ───────────────────────────────────────────────────
+const SERVICES = {
+  "Sophrologue": [
+    { icon: "🧘", name: "Gestion du stress", desc: "Techniques de respiration et de relaxation pour retrouver calme et sérénité au quotidien.", price: "Séance dès 60€" },
+    { icon: "😴", name: "Troubles du sommeil", desc: "Retrouvez un sommeil profond et réparateur grâce à des exercices adaptés à votre situation.", price: "Séance dès 60€" },
+    { icon: "💪", name: "Confiance en soi", desc: "Développez votre potentiel et surmontez vos blocages pour vous affirmer sereinement.", price: "Séance dès 60€" }
+  ],
+  "Hypnothérapeute": [
+    { icon: "🌀", name: "Hypnose thérapeutique", desc: "Accédez à vos ressources intérieures pour transformer durablement vos comportements.", price: "Séance dès 70€" },
+    { icon: "🚭", name: "Arrêt du tabac", desc: "Un protocole spécifique pour vous libérer du tabac en 1 à 3 séances.", price: "Séance dès 70€" },
+    { icon: "😰", name: "Phobies & anxiété", desc: "Libérez-vous de vos peurs et angoisses par des techniques d'hypnose douce et efficace.", price: "Séance dès 70€" }
+  ],
+  "Naturopathe": [
+    { icon: "🌿", name: "Bilan naturopathique", desc: "Un bilan complet pour identifier vos besoins et établir un protocole naturel personnalisé.", price: "Bilan dès 80€" },
+    { icon: "🥗", name: "Alimentation & santé", desc: "Rééquilibrez votre alimentation pour retrouver vitalité et bien-être durable.", price: "Consultation dès 65€" },
+    { icon: "🌱", name: "Phytothérapie", desc: "Utilisation des plantes médicinales pour soutenir naturellement votre santé.", price: "Consultation dès 65€" }
+  ],
+  "Ostéopathe": [
+    { icon: "🦴", name: "Douleurs articulaires", desc: "Traitement ostéopathique des douleurs du dos, du cou et des membres.", price: "Séance dès 55€" },
+    { icon: "👶", name: "Nourrissons & enfants", desc: "Suivi ostéopathique dédié aux tout-petits pour un développement harmonieux.", price: "Séance dès 55€" },
+    { icon: "🤰", name: "Grossesse & post-partum", desc: "Accompagnement ostéopathique des futures et jeunes mamans.", price: "Séance dès 55€" }
+  ]
+};
+
+const ABOUT_TEXTS = {
+  "Sophrologue": {
+    p1: "Sophrologue certifiée, j'accompagne mes patients vers un mieux-être durable grâce à des techniques de relaxation, de visualisation et de respiration adaptées à chaque situation.",
+    p2: "Ma pratique s'adresse à toute personne souhaitant gérer le stress, améliorer son sommeil, renforcer sa confiance ou traverser une période de transition plus sereinement.",
+    quote: "\"La sophrologie est un chemin vers soi, vers la sérénité et la plénitude.\""
+  },
+  "Hypnothérapeute": {
+    p1: "Hypnothérapeute formé·e aux approches ericksonniennes, j'utilise la puissance de l'hypnose pour vous aider à accéder à vos ressources intérieures et transformer vos schémas limitants.",
+    p2: "Chaque séance est unique et totalement adaptée à votre vécu et à vos objectifs. L'hypnose est un état naturel que nous connaissons tous.",
+    quote: "\"L'hypnose est le chemin le plus court entre là où vous êtes et là où vous voulez être.\""
+  },
+  "Naturopathe": {
+    p1: "Naturopathe diplômé·e, je vous accompagne dans une démarche globale de santé naturelle en tenant compte de votre terrain, de votre mode de vie et de vos aspirations.",
+    p2: "Mon approche intègre l'alimentation, les plantes, les techniques corporelles et les conseils d'hygiène de vie pour vous aider à retrouver votre vitalité naturelle.",
+    quote: "\"La nature a mis en nous tout ce dont nous avons besoin pour guérir.\""
+  },
+  "Ostéopathe": {
+    p1: "Ostéopathe D.O., je traite les restrictions de mobilité du corps dans sa globalité pour soulager les douleurs et prévenir les récidives. Chaque consultation est un moment d'écoute attentive.",
+    p2: "L'ostéopathie s'adresse à tous, des nourrissons aux seniors, pour traiter les douleurs musculo-squelettiques, les céphalées, les troubles fonctionnels et accompagner les moments importants de la vie.",
+    quote: "\"Le corps a la capacité innée de s'auto-guérir. Mon rôle est de lever les obstacles à cette guérison.\""
+  }
+};
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+function init() {
+  const params = new URLSearchParams(window.location.search);
+  const nom = params.get('nom') || 'Votre Thérapeute';
+  const prenom = params.get('prenom') || 'Votre';
+  const spec = params.get('spec') || 'Sophrologue';
+  const ville = params.get('ville') || 'Avignon';
+  const tel = params.get('tel') || '';
+
+  document.title = `Cabinet ${nom} — ${spec} à ${ville}`;
+  document.getElementById('page-title').textContent = `Cabinet ${nom}`;
+  document.getElementById('nav-logo').textContent = nom;
+
+  document.getElementById('hero-badge').innerHTML = `<span></span>${spec} · ${ville}`;
+  document.getElementById('hero-title').innerHTML = `Cabinet de<br><em>${nom}</em>`;
+  document.getElementById('hero-subtitle').textContent = `${spec} à ${ville}`;
+  document.getElementById('hero-desc').textContent = `Retrouvez l'équilibre et le bien-être grâce à des séances personnalisées adaptées à votre rythme et vos besoins en ${spec.toLowerCase()}.`;
+
+  document.getElementById('card-avatar').textContent = prenom[0].toUpperCase();
+  document.getElementById('card-name').textContent = nom;
+  document.getElementById('card-spec').textContent = `${spec} · ${ville}`;
+
+  document.querySelector('.float-tag.tag2').textContent = `📍 Cabinet à ${ville}`;
+
+  // Services
+  const services = SERVICES[spec] || SERVICES["Sophrologue"];
+  const grid = document.getElementById('services-grid');
+  grid.innerHTML = services.map(s => `
+    <div class="service-card">
+      <div class="service-icon">${s.icon}</div>
+      <div class="service-name">${s.name}</div>
+      <div class="service-desc">${s.desc}</div>
+      <div class="service-price">${s.price}</div>
+    </div>
+  `).join('');
+
+  // Service select
+  const sel = document.getElementById('service-select');
+  services.forEach(s => {
+    const opt = document.createElement('option');
+    opt.textContent = s.name;
+    sel.appendChild(opt);
+  });
+
+  // About
+  const at = ABOUT_TEXTS[spec] || ABOUT_TEXTS["Sophrologue"];
+  document.getElementById('about-quote').textContent = at.quote;
+  document.getElementById('about-p1').textContent = at.p1;
+  document.getElementById('about-p2').textContent = at.p2;
+  document.getElementById('about-ville').textContent = ville;
+  document.getElementById('about-accent').innerHTML = `Installé·e à<br><strong>${ville}</strong>`;
+
+  // Contact
+  document.getElementById('contact-tel').textContent = tel || '06 XX XX XX XX';
+  document.getElementById('contact-ville').textContent = `${ville} (84)`;
+
+  // Footer
+  document.getElementById('footer-name').textContent = nom;
+  document.getElementById('footer-ville').textContent = ville;
+}
+
+init();
+</script>
+</body>
+</html>
